@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gjennkjenn epostadresse</title>
+</head>
+<body>
+    <section id="mainID"></section>
+
+    <script>
+        const main = document.getElementById('mainID');
+
+        let textToCheck = "";
+        let result = "";
+        
+        drawView()
+        function drawView(){
+            main.innerHTML = /*HTML*/ `
+            <input onchange="checkIfEmail(this.value)">
+            <br>
+            <div>You have entered an email adress</div>
+            ${result}
+            `
+        }
+        function checkIfEmail(userInput){
+            textToCheck = userInput;
+            //disse variablene må være inne i funksjonen
+            let indexOfAt = textToCheck.indexOf('@');
+            let indexOfSpace = textToCheck.indexOf(' ');
+            console.log(indexOfAt)
+            if(indexOfAt!=-1 && indexOfSpace==-1 && textToCheck.slice(indexOfAt+1).indexOf('.')!=-1){
+                result = "True";
+                drawView()
+                return true;
+            }
+            else{
+                result = "False";
+                drawView()
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
